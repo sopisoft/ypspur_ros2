@@ -19,7 +19,7 @@ int initialize_param_state(const YpscRos2Config *config)
   memset(param, 0, sizeof(*param));
   strncpy(param->device_name, config->device, sizeof(param->device_name) - 1);
   strncpy(param->parameter_filename, config->parameter_file, sizeof(param->parameter_filename) - 1);
-  param->option = OPTION_NO_IPC | OPTION_WITHOUT_SSM | OPTION_PARAM_FILE;
+  param->option = OPTION_DEFAULT | OPTION_NO_IPC | OPTION_WITHOUT_SSM | OPTION_PARAM_FILE;
   param->output_lv = OUTPUT_LV_INFO;
   param->msq_key = YPSPUR_MSQ_KEY;
   param->speed = config->baudrate;
