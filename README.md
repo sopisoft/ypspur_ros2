@@ -10,13 +10,14 @@ ROS2 wrapper for ypspur-coordinator
 
 ```bash
 pixi install
-pixi run configure
 pixi run build
 pixi run test
 ```
 
-## Build
+Jazzy is the default environment. To use ROS 2 Lyrical:
 
 ```bash
-pixi run build
+pixi install -e lyrical
+pixi run -e lyrical build
+pixi run -e lyrical test
 ```

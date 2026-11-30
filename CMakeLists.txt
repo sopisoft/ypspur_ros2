@@ -11,6 +11,13 @@ find_package(nav_msgs REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(tf2_ros REQUIRED)
 
+set(YP_SPUR_ROS_DEPENDENCIES
+  ${geometry_msgs_TARGETS}
+  ${nav_msgs_TARGETS}
+  ${rclcpp_TARGETS}
+  ${tf2_ros_TARGETS}
+)
+
 include(CTest)
 include(CheckFunctionExists)
 check_function_exists(longjmp HAVE_LONGJMP)
@@ -83,12 +90,7 @@ add_library(yp_spur_node_support STATIC
 )
 target_compile_features(yp_spur_node_support PRIVATE cxx_std_17)
 target_compile_options(yp_spur_node_support PRIVATE -Wall -Wextra -Wpedantic)
-ament_target_dependencies(yp_spur_node_support
-  geometry_msgs
-  nav_msgs
-  rclcpp
-  tf2_ros
-)
+target_link_libraries(yp_spur_node_support PUBLIC ${YP_SPUR_ROS_DEPENDENCIES})
 
 add_executable(yp_spur_node
   src/yp_spur_node.cpp
@@ -99,14 +101,11 @@ target_link_libraries(yp_spur_node
   yp_spur_node_support
   ypspur_coordinator_core
 )
-ament_target_dependencies(yp_spur_node
-  geometry_msgs
-  nav_msgs
-  rclcpp
-  tf2_ros
-)
 
 if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  ament_lint_auto_find_test_dependencies()
+
   add_executable(yp_spur_node_controller_test
     test/node_controller_ros2_test.cpp
   )
@@ -114,12 +113,6 @@ if(BUILD_TESTING)
   target_compile_options(yp_spur_node_controller_test PRIVATE -Wall -Wextra -Wpedantic)
   target_link_libraries(yp_spur_node_controller_test
     yp_spur_node_support
-  )
-  ament_target_dependencies(yp_spur_node_controller_test
-    geometry_msgs
-    nav_msgs
-    rclcpp
-    tf2_ros
   )
   add_test(NAME yp_spur_node_controller_test COMMAND yp_spur_node_controller_test)
 
